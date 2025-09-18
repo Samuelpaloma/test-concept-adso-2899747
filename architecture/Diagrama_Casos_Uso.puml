@@ -1,0 +1,81 @@
+@startuml
+
+left to right direction
+
+actor Cliente
+actor Administrador
+actor Sistema
+
+rectangle "Casos de Uso del Cliente" {
+    (Registrarse)
+    (Iniciar Sesion)
+    (Ver Canchas Disponibles)
+    (Buscar Canchas por Fecha)
+    (Realizar Reserva)
+    (Ver Mis Reservas)
+    (Cancelar Reserva)
+    (Realizar Pago)
+    (Ver Factura)
+    (Recibir Factura por Email)
+}
+
+rectangle "Casos de Uso del Administrador" {
+    (Iniciar Sesion Admin)
+    (Gestionar Canchas)
+    (Gestionar Tipos de Cancha)
+    (Gestionar Horarios)
+    (Gestionar Tarifas)
+    (Ver Todas las Reservas)
+    (Ver Reservas del Dia)
+    (Ver Total Recaudado)
+    (Gestionar Usuarios)
+    (Confirmar Cancelar Reservas)
+    (Generar Reportes)
+    (Gestionar Estados de Reserva)
+}
+
+rectangle "Casos de Uso del Sistema" {
+    (Validar Disponibilidad)
+    (Calcular Tarifa)
+    (Generar Factura Automatica)
+    (Enviar Email de Confirmacion)
+    (Enviar Factura por Email)
+    (Actualizar Estado de Reserva)
+    (Validar Datos de Pago)
+    (Generar Numero de Factura)
+}
+
+Cliente --> (Registrarse)
+Cliente --> (Iniciar Sesion)
+Cliente --> (Ver Canchas Disponibles)
+Cliente --> (Buscar Canchas por Fecha)
+Cliente --> (Realizar Reserva)
+Cliente --> (Ver Mis Reservas)
+Cliente --> (Cancelar Reserva)
+Cliente --> (Realizar Pago)
+Cliente --> (Ver Factura)
+Cliente --> (Recibir Factura por Email)
+
+Administrador --> (Iniciar Sesion Admin)
+Administrador --> (Gestionar Canchas)
+Administrador --> (Gestionar Tipos de Cancha)
+Administrador --> (Gestionar Horarios)
+Administrador --> (Gestionar Tarifas)
+Administrador --> (Ver Todas las Reservas)
+Administrador --> (Ver Reservas del Dia)
+Administrador --> (Ver Total Recaudado)
+Administrador --> (Gestionar Usuarios)
+Administrador --> (Confirmar Cancelar Reservas)
+Administrador --> (Generar Reportes)
+Administrador --> (Gestionar Estados de Reserva)
+
+Sistema --> (Validar Disponibilidad)
+Sistema --> (Calcular Tarifa)
+Sistema --> (Generar Factura Automatica)
+Sistema --> (Enviar Email de Confirmacion)
+Sistema --> (Enviar Factura por Email)
+Sistema --> (Actualizar Estado de Reserva)
+Sistema --> (Validar Datos de Pago)
+Sistema --> (Generar Numero de Factura)
+
+@enduml

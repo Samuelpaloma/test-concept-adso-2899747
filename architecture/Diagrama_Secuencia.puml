@@ -1,0 +1,126 @@
+@startuml
+
+title Diagrama de Secuencia - Proceso de Reserva de Cancha
+
+actor Cliente
+participant ReservaController as Controller
+participant ReservaService as Service
+participant CanchaRepository as CanchaRepo
+participant HorarioRepository as HorarioRepo
+participant TarifaRepository as TarifaRepo
+participant ReservaRepository as ReservaRepo
+participant PagoService as PagoService
+participant FacturaService as FacturaService
+participant EmailService as EmailService
+database BaseDeDatos as DB
+
+== Proceso de Reserva ==
+
+Cliente -> Controller: POST /reservas
+activate Controller
+
+Controller -> Controller: Validar datos
+Controller -> Service: crearReserva()
+activate Service
+
+Service -> CanchaRepo: findById()
+activate CanchaRepo
+CanchaRepo -> DB: SELECT cancha
+DB --> CanchaRepo: Cancha
+CanchaRepo --> Service: Cancha
+deactivate CanchaRepo
+
+Service -> HorarioRepo: findById()
+activate HorarioRepo
+HorarioRepo -> DB: SELECT horario
+DB --> HorarioRepo: Horario
+HorarioRepo --> Service: Horario
+deactivate HorarioRepo
+
+Service -> Service: Validar disponibilidad
+Service -> ReservaRepo: existsByCanchaAndHorario()
+activate ReservaRepo
+ReservaRepo -> DB: SELECT COUNT
+DB --> ReservaRepo: 0
+ReservaRepo --> Service: false
+deactivate ReservaRepo
+
+Service -> TarifaRepo: findByTipoCancha()
+activate TarifaRepo
+TarifaRepo -> DB: SELECT tarifa
+DB --> TarifaRepo: Tarifa
+TarifaRepo --> Service: Tarifa
+deactivate TarifaRepo
+
+Service -> Service: Calcular precio
+Service -> Service: Crear Reserva
+Service -> ReservaRepo: save()
+activate ReservaRepo
+ReservaRepo -> DB: INSERT reserva
+DB --> ReservaRepo: Guardado
+ReservaRepo --> Service: Reserva
+deactivate ReservaRepo
+
+Service --> Controller: ReservaResponseDTO
+deactivate Service
+
+Controller --> Cliente: 201 Created
+deactivate Controller
+
+== Proceso de Pago ==
+
+Cliente -> Controller: POST /pagos
+activate Controller
+
+Controller -> PagoService: procesarPago()
+activate PagoService
+
+PagoService -> ReservaRepo: findById()
+activate ReservaRepo
+ReservaRepo -> DB: SELECT reserva
+DB --> ReservaRepo: Reserva
+ReservaRepo --> PagoService: Reserva
+deactivate ReservaRepo
+
+PagoService -> PagoService: Validar pago
+PagoService -> PagoService: Crear Pago
+PagoService -> DB: INSERT pago
+DB --> PagoService: Guardado
+
+PagoService -> FacturaService: generarFactura()
+activate FacturaService
+
+FacturaService -> FacturaService: Generar numero
+FacturaService -> FacturaService: Crear Factura
+FacturaService -> DB: INSERT factura
+DB --> FacturaService: Guardada
+
+FacturaService -> EmailService: enviarFactura()
+activate EmailService
+EmailService -> EmailService: Generar PDF
+EmailService -> EmailService: Enviar email
+EmailService --> FacturaService: Enviado
+deactivate EmailService
+
+FacturaService --> PagoService: Factura
+deactivate FacturaService
+
+PagoService -> ReservaRepo: actualizarEstado()
+activate ReservaRepo
+ReservaRepo -> DB: UPDATE reserva
+DB --> ReservaRepo: Actualizado
+ReservaRepo --> PagoService: OK
+deactivate ReservaRepo
+
+PagoService --> Controller: PagoResponseDTO
+deactivate PagoService
+
+Controller --> Cliente: 200 OK
+deactivate Controller
+
+== Notificacion ==
+
+EmailService -> Cliente: Email confirmacion
+note right: Reserva confirmada
+
+@enduml

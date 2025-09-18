@@ -1,0 +1,256 @@
+@startuml
+
+class Usuario {
+    - Long idUsuario
+    - String nombre
+    - String email
+    - String telefono
+    - LocalDateTime fechaRegistro
+    - EstadoUsuario estado
+    --
+    + getIdUsuario() : Long
+    + getNombre() : String
+    + getEmail() : String
+    + getTelefono() : String
+    + getFechaRegistro() : LocalDateTime
+    + getEstado() : EstadoUsuario
+    + setNombre(String nombre) : void
+    + setEmail(String email) : void
+    + setTelefono(String telefono) : void
+    + setEstado(EstadoUsuario estado) : void
+}
+
+class TipoCancha {
+    - Long idTipo
+    - String nombre
+    - String descripcion
+    - Integer capacidadMaxima
+    --
+    + getIdTipo() : Long
+    + getNombre() : String
+    + getDescripcion() : String
+    + getCapacidadMaxima() : Integer
+    + setNombre(String nombre) : void
+    + setDescripcion(String descripcion) : void
+    + setCapacidadMaxima(Integer capacidad) : void
+}
+
+class Cancha {
+    - Long idCancha
+    - String nombre
+    - String descripcion
+    - EstadoCancha estado
+    - String ubicacion
+    - TipoCancha tipoCancha
+    --
+    + getIdCancha() : Long
+    + getNombre() : String
+    + getDescripcion() : String
+    + getEstado() : EstadoCancha
+    + getUbicacion() : String
+    + getTipoCancha() : TipoCancha
+    + setNombre(String nombre) : void
+    + setDescripcion(String descripcion) : void
+    + setEstado(EstadoCancha estado) : void
+    + setUbicacion(String ubicacion) : void
+    + setTipoCancha(TipoCancha tipo) : void
+}
+
+class Horario {
+    - Long idHorario
+    - LocalTime horaInicio
+    - LocalTime horaFin
+    - DiaSemana diaSemana
+    - Boolean disponible
+    --
+    + getIdHorario() : Long
+    + getHoraInicio() : LocalTime
+    + getHoraFin() : LocalTime
+    + getDiaSemana() : DiaSemana
+    + getDisponible() : Boolean
+    + setHoraInicio(LocalTime hora) : void
+    + setHoraFin(LocalTime hora) : void
+    + setDiaSemana(DiaSemana dia) : void
+    + setDisponible(Boolean disponible) : void
+}
+
+class EstadoReserva {
+    - Long idEstado
+    - String nombre
+    - String descripcion
+    --
+    + getIdEstado() : Long
+    + getNombre() : String
+    + getDescripcion() : String
+    + setNombre(String nombre) : void
+    + setDescripcion(String descripcion) : void
+}
+
+class Tarifa {
+    - Long idTarifa
+    - BigDecimal precio
+    - BigDecimal descuento
+    - LocalDate fechaVigencia
+    - TipoCancha tipoCancha
+    - Horario horario
+    --
+    + getIdTarifa() : Long
+    + getPrecio() : BigDecimal
+    + getDescuento() : BigDecimal
+    + getFechaVigencia() : LocalDate
+    + getTipoCancha() : TipoCancha
+    + getHorario() : Horario
+    + setPrecio(BigDecimal precio) : void
+    + setDescuento(BigDecimal descuento) : void
+    + setFechaVigencia(LocalDate fecha) : void
+    + setTipoCancha(TipoCancha tipo) : void
+    + setHorario(Horario horario) : void
+}
+
+class Reserva {
+    - Long idReserva
+    - LocalDate fechaReserva
+    - String observaciones
+    - LocalDateTime fechaCreacion
+    - Usuario usuario
+    - Cancha cancha
+    - Horario horario
+    - EstadoReserva estadoReserva
+    - Tarifa tarifa
+    --
+    + getIdReserva() : Long
+    + getFechaReserva() : LocalDate
+    + getObservaciones() : String
+    + getFechaCreacion() : LocalDateTime
+    + getUsuario() : Usuario
+    + getCancha() : Cancha
+    + getHorario() : Horario
+    + getEstadoReserva() : EstadoReserva
+    + getTarifa() : Tarifa
+    + setFechaReserva(LocalDate fecha) : void
+    + setObservaciones(String obs) : void
+    + setUsuario(Usuario usuario) : void
+    + setCancha(Cancha cancha) : void
+    + setHorario(Horario horario) : void
+    + setEstadoReserva(EstadoReserva estado) : void
+    + setTarifa(Tarifa tarifa) : void
+}
+
+class Pago {
+    - Long idPago
+    - BigDecimal monto
+    - MetodoPago metodoPago
+    - LocalDateTime fechaPago
+    - EstadoPago estadoPago
+    - Reserva reserva
+    --
+    + getIdPago() : Long
+    + getMonto() : BigDecimal
+    + getMetodoPago() : MetodoPago
+    + getFechaPago() : LocalDateTime
+    + getEstadoPago() : EstadoPago
+    + getReserva() : Reserva
+    + setMonto(BigDecimal monto) : void
+    + setMetodoPago(MetodoPago metodo) : void
+    + setFechaPago(LocalDateTime fecha) : void
+    + setEstadoPago(EstadoPago estado) : void
+    + setReserva(Reserva reserva) : void
+}
+
+class Factura {
+    - Long idFactura
+    - String numeroFactura
+    - LocalDateTime fechaEmision
+    - BigDecimal total
+    - Boolean emailEnviado
+    - String archivoPdf
+    - Pago pago
+    --
+    + getIdFactura() : Long
+    + getNumeroFactura() : String
+    + getFechaEmision() : LocalDateTime
+    + getTotal() : BigDecimal
+    + getEmailEnviado() : Boolean
+    + getArchivoPdf() : String
+    + getPago() : Pago
+    + setNumeroFactura(String numero) : void
+    + setFechaEmision(LocalDateTime fecha) : void
+    + setTotal(BigDecimal total) : void
+    + setEmailEnviado(Boolean enviado) : void
+    + setArchivoPdf(String archivo) : void
+    + setPago(Pago pago) : void
+}
+
+class Administrador {
+    - Long idAdmin
+    - String usuario
+    - String password
+    - String nombre
+    - String email
+    - Rol rol
+    - LocalDateTime fechaCreacion
+    --
+    + getIdAdmin() : Long
+    + getUsuario() : String
+    + getPassword() : String
+    + getNombre() : String
+    + getEmail() : String
+    + getRol() : Rol
+    + getFechaCreacion() : LocalDateTime
+    + setUsuario(String usuario) : void
+    + setPassword(String password) : void
+    + setNombre(String nombre) : void
+    + setEmail(String email) : void
+    + setRol(Rol rol) : void
+}
+
+enum EstadoUsuario {
+    ACTIVO
+    INACTIVO
+}
+
+enum EstadoCancha {
+    DISPONIBLE
+    MANTENIMIENTO
+    FUERA_SERVICIO
+}
+
+enum DiaSemana {
+    LUNES
+    MARTES
+    MIERCOLES
+    JUEVES
+    VIERNES
+    SABADO
+    DOMINGO
+}
+
+enum MetodoPago {
+    EFECTIVO
+    TARJETA
+    TRANSFERENCIA
+}
+
+enum EstadoPago {
+    PENDIENTE
+    COMPLETADO
+    RECHAZADO
+}
+
+enum Rol {
+    ADMIN
+    SUPER_ADMIN
+}
+
+TipoCancha ||--o{ Cancha
+Usuario ||--o{ Reserva
+Cancha ||--o{ Reserva
+Horario ||--o{ Reserva
+EstadoReserva ||--o{ Reserva
+Tarifa ||--o{ Reserva
+TipoCancha ||--o{ Tarifa
+Horario ||--o{ Tarifa
+Reserva ||--|| Pago
+Pago ||--|| Factura
+
+@enduml

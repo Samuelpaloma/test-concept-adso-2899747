@@ -1,0 +1,90 @@
+@startuml
+
+package "Controller" {
+    [UsuarioController]
+    [CanchaController]
+    [ReservaController]
+    [PagoController]
+    [FacturaController]
+    [AdministradorController]
+}
+
+package "Service" {
+    [UsuarioService]
+    [CanchaService]
+    [ReservaService]
+    [PagoService]
+    [FacturaService]
+    [AdministradorService]
+    [EmailService]
+}
+
+package "Repository" {
+    [UsuarioRepository]
+    [CanchaRepository]
+    [ReservaRepository]
+    [PagoRepository]
+    [FacturaRepository]
+    [AdministradorRepository]
+    [TipoCanchaRepository]
+    [HorarioRepository]
+    [TarifaRepository]
+    [EstadoReservaRepository]
+}
+
+package "Model" {
+    [Usuario]
+    [Cancha]
+    [Reserva]
+    [Pago]
+    [Factura]
+    [Administrador]
+    [TipoCancha]
+    [Horario]
+    [Tarifa]
+    [EstadoReserva]
+}
+
+package "DTO" {
+    [UsuarioDTO]
+    [CanchaDTO]
+    [ReservaDTO]
+    [PagoDTO]
+    [FacturaDTO]
+    [AdministradorDTO]
+    [TipoCanchaDTO]
+    [HorarioDTO]
+    [TarifaDTO]
+    [EstadoReservaDTO]
+}
+
+package "Config" {
+    [SecurityConfig]
+    [DatabaseConfig]
+    [EmailConfig]
+}
+
+package "Exception" {
+    [GlobalExceptionHandler]
+    [ReservaNotFoundException]
+    [CanchaNoDisponibleException]
+    [PagoException]
+}
+
+package "Util" {
+    [DateUtils]
+    [EmailUtils]
+    [PdfUtils]
+}
+
+Controller --> Service
+Service --> Repository
+Service --> Model
+Service --> DTO
+Controller --> DTO
+Controller --> Exception
+Service --> Exception
+Service --> Util
+Config --> Service
+
+@enduml

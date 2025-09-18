@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Alquiler de Canchas – Proyecto</title>
+  <link rel="stylesheet" href="../architecture/asset/css/estilos.css">
+  <script>
+    function openTab(evt, tabName, skipHash) {
+      var i, sections, buttons;
+      sections = document.querySelectorAll('section');
+      for (i = 0; i < sections.length; i++) {
+        sections[i].classList.remove('active');
+      }
+      buttons = document.querySelectorAll('nav[role="tablist"] button');
+      for (i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+        buttons[i].setAttribute('aria-selected', 'false');
+      }
+      var targetSection = document.getElementById(tabName);
+      if (targetSection) targetSection.classList.add('active');
+      if (evt && evt.currentTarget) {
+        evt.currentTarget.classList.add('active');
+        evt.currentTarget.setAttribute('aria-selected', 'true');
+      }
+      if (!skipHash) {
+        try { location.hash = tabName; } catch (e) {}
+      }
+    }
+    function openSubTab(elmnt, contentId) {
+      var i, contents, buttons;
+      contents = document.getElementsByClassName('subcontent');
+      for (i = 0; i < contents.length; i++) {
+        contents[i].classList.remove('active');
+      }
+      buttons = elmnt.parentElement.querySelectorAll('button');
+      for (i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      document.getElementById(contentId).classList.add('active');
+      elmnt.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize tabs from hash
+      var initial = (location.hash || '').replace('#','') || 'presentation';
+      var initialBtn = document.querySelector("nav button[data-tab='"+initial+"']") || document.querySelector('nav button');
+      if (initialBtn) {
+        openTab({currentTarget: initialBtn}, initialBtn.getAttribute('data-tab') || 'presentation', true);
+      }
+
+      // Filter modules by search
+      var search = document.getElementById('moduleSearch');
+      if (search) {
+        var items = Array.prototype.slice.call(document.querySelectorAll('.modules-grid a.card'));
+        search.addEventListener('input', function(){
+          var q = (search.value || '').toLowerCase().trim();
+          items.forEach(function(el){
+            var text = el.textContent.toLowerCase();
+            el.style.display = text.indexOf(q) > -1 ? '' : 'none';
+          });
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+<header>
+  <h1>Sistema de Alquiler de Canchas</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="presentation" aria-selected="true" class="active" data-tab="presentation" onclick="openTab(event, 'presentation')">Presentación</button>
+  <button role="tab" aria-controls="diagrams" aria-selected="false" data-tab="diagrams" onclick="openTab(event, 'diagrams')">Diagramas</button>
+  <button role="tab" aria-controls="hu" aria-selected="false" data-tab="hu" onclick="openTab(event, 'hu')">Tablero HU</button>
+  <button role="tab" aria-controls="moscow" aria-selected="false" data-tab="moscow" onclick="openTab(event, 'moscow')">MoSCoW</button>
+  <button role="tab" aria-controls="phases" aria-selected="false" data-tab="phases" onclick="openTab(event, 'phases')">Fases & Estimación</button>
+</nav>
+<div class="module-nav" aria-label="Módulos del sistema">
+  <a href="usuarios/usuarios.html" class="nav-link">Usuarios</a>
+  <a href="canchas/canchas.html" class="nav-link">Canchas</a>
+  <a href="reservas/reservas.html" class="nav-link">Reservas</a>
+  <a href="pagos/pagos.html" class="nav-link">Pagos</a>
+  <a href="facturas/facturas.html" class="nav-link">Facturas</a>
+  <a href="administracion/administracion.html" class="nav-link">Administración</a>
+</div>
+<section id="presentation" class="active">
+  <div class="card" style="margin-top: 8px;">
+    <h2 style="margin-top:0">Presentación del Proyecto</h2>
+    <p>Este sistema gestiona todas las operaciones relacionadas con el alquiler de canchas deportivas: desde la gestión de usuarios y canchas hasta la reserva, pago y facturación. Incluye módulos para gestión de usuarios, canchas, reservas, pagos, facturas, administración y notificaciones por email.</p>
+    <div class="searchbar">
+      <input id="moduleSearch" type="search" placeholder="Buscar módulo por nombre..." aria-label="Buscar módulo">
+    </div>
+    <div class="modules-grid">
+      <a href='usuarios/usuarios.html' class="card">Usuarios</a>
+      <a href='canchas/canchas.html' class="card">Canchas</a>
+      <a href='reservas/reservas.html' class="card">Reservas</a>
+      <a href='pagos/pagos.html' class="card">Pagos</a>
+      <a href='facturas/facturas.html' class="card">Facturas</a>
+      <a href='administracion/administracion.html' class="card">Administración</a>
+    </div>
+  </div>
+</section>
+<section id="diagrams">
+  <h2>Diagramas</h2>
+  <div class="subtabs">
+    <button class='active' onclick="openSubTab(this,'diagram-content-0')">Diagrama de Paquetes</button>
+    <button class='' onclick="openSubTab(this,'diagram-content-1')">Diagrama de Clases</button>
+    <button class='' onclick="openSubTab(this,'diagram-content-2')">Diagrama de Secuencia</button>
+    <button class='' onclick="openSubTab(this,'diagram-content-3')">Diagrama de Casos de Uso</button>
+  </div>
+  
+    <div id="diagram-content-0" class="subcontent active">
+      <h3>Diagrama de Paquetes</h3>
+      <img src="../architecture/img/Diagrama_Paquetes/Diagrama_Paquetes.png" alt="Diagrama de Paquetes" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+
+package "Controller" {
+    [UsuarioController]
+    [CanchaController]
+    [ReservaController]
+    [PagoController]
+    [FacturaController]
+    [AdministradorController]
+}
+
+package "Service" {
+    [UsuarioService]
+    [CanchaService]
+    [ReservaService]
+    [PagoService]
+    [FacturaService]
+    [AdministradorService]
+    [EmailService]
+}
+
+package "Repository" {
+    [UsuarioRepository]
+    [CanchaRepository]
+    [ReservaRepository]
+    [PagoRepository]
+    [FacturaRepository]
+    [AdministradorRepository]
+    [TipoCanchaRepository]
+    [HorarioRepository]
+    [TarifaRepository]
+    [EstadoReservaRepository]
+}
+
+package "Model" {
+    [Usuario]
+    [Cancha]
+    [Reserva]
+    [Pago]
+    [Factura]
+    [Administrador]
+    [TipoCancha]
+    [Horario]
+    [Tarifa]
+    [EstadoReserva]
+}
+
+package "DTO" {
+    [UsuarioDTO]
+    [CanchaDTO]
+    [ReservaDTO]
+    [PagoDTO]
+    [FacturaDTO]
+    [AdministradorDTO]
+    [TipoCanchaDTO]
+    [HorarioDTO]
+    [TarifaDTO]
+    [EstadoReservaDTO]
+}
+
+package "Config" {
+    [SecurityConfig]
+    [DatabaseConfig]
+    [EmailConfig]
+}
+
+package "Exception" {
+    [GlobalExceptionHandler]
+    [ReservaNotFoundException]
+    [CanchaNoDisponibleException]
+    [PagoException]
+}
+
+package "Util" {
+    [DateUtils]
+    [EmailUtils]
+    [PdfUtils]
+}
+
+Controller --> Service
+Service --> Repository
+Service --> Model
+Service --> DTO
+Controller --> DTO
+Controller --> Exception
+Service --> Exception
+Service --> Util
+Config --> Service
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-1" class="subcontent ">
+      <h3>Diagrama de Clases</h3>
+      <img src="../architecture/img/Diagrama_Clases/Diagrama_Clases.png" alt="Diagrama de Clases" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+
+class Usuario {
+    - Long idUsuario
+    - String nombre
+    - String email
+    - String telefono
+    - LocalDateTime fechaRegistro
+    - EstadoUsuario estado
+    --
+    + getIdUsuario() : Long
+    + getNombre() : String
+    + getEmail() : String
+    + getTelefono() : String
+    + getFechaRegistro() : LocalDateTime
+    + getEstado() : EstadoUsuario
+    + setNombre(String nombre) : void
+    + setEmail(String email) : void
+    + setTelefono(String telefono) : void
+    + setEstado(EstadoUsuario estado) : void
+}
+
+class TipoCancha {
+    - Long idTipo
+    - String nombre
+    - String descripcion
+    - Integer capacidadMaxima
+    --
+    + getIdTipo() : Long
+    + getNombre() : String
+    + getDescripcion() : String
+    + getCapacidadMaxima() : Integer
+    + setNombre(String nombre) : void
+    + setDescripcion(String descripcion) : void
+    + setCapacidadMaxima(Integer capacidad) : void
+}
+
+class Cancha {
+    - Long idCancha
+    - String nombre
+    - String descripcion
+    - EstadoCancha estado
+    - String ubicacion
+    - TipoCancha tipoCancha
+    --
+    + getIdCancha() : Long
+    + getNombre() : String
+    + getDescripcion() : String
+    + getEstado() : EstadoCancha
+    + getUbicacion() : String
+    + getTipoCancha() : TipoCancha
+    + setNombre(String nombre) : void
+    + setDescripcion(String descripcion) : void
+    + setEstado(EstadoCancha estado) : void
+    + setUbicacion(String ubicacion) : void
+    + setTipoCancha(TipoCancha tipo) : void
+}
+
+class Horario {
+    - Long idHorario
+    - LocalTime horaInicio
+    - LocalTime horaFin
+    - DiaSemana diaSemana
+    - Boolean disponible
+    --
+    + getIdHorario() : Long
+    + getHoraInicio() : LocalTime
+    + getHoraFin() : LocalTime
+    + getDiaSemana() : DiaSemana
+    + getDisponible() : Boolean
+    + setHoraInicio(LocalTime hora) : void
+    + setHoraFin(LocalTime hora) : void
+    + setDiaSemana(DiaSemana dia) : void
+    + setDisponible(Boolean disponible) : void
+}
+
+class EstadoReserva {
+    - Long idEstado
+    - String nombre
+    - String descripcion
+    --
+    + getIdEstado() : Long
+    + getNombre() : String
+    + getDescripcion() : String
+    + setNombre(String nombre) : void
+    + setDescripcion(String descripcion) : void
+}
+
+class Tarifa {
+    - Long idTarifa
+    - BigDecimal precio
+    - BigDecimal descuento
+    - LocalDate fechaVigencia
+    - TipoCancha tipoCancha
+    - Horario horario
+    --
+    + getIdTarifa() : Long
+    + getPrecio() : BigDecimal
+    + getDescuento() : BigDecimal
+    + getFechaVigencia() : LocalDate
+    + getTipoCancha() : TipoCancha
+    + getHorario() : Horario
+    + setPrecio(BigDecimal precio) : void
+    + setDescuento(BigDecimal descuento) : void
+    + setFechaVigencia(LocalDate fecha) : void
+    + setTipoCancha(TipoCancha tipo) : void
+    + setHorario(Horario horario) : void
+}
+
+class Reserva {
+    - Long idReserva
+    - LocalDate fechaReserva
+    - String observaciones
+    - LocalDateTime fechaCreacion
+    - Usuario usuario
+    - Cancha cancha
+    - Horario horario
+    - EstadoReserva estadoReserva
+    - Tarifa tarifa
+    --
+    + getIdReserva() : Long
+    + getFechaReserva() : LocalDate
+    + getObservaciones() : String
+    + getFechaCreacion() : LocalDateTime
+    + getUsuario() : Usuario
+    + getCancha() : Cancha
+    + getHorario() : Horario
+    + getEstadoReserva() : EstadoReserva
+    + getTarifa() : Tarifa
+    + setFechaReserva(LocalDate fecha) : void
+    + setObservaciones(String obs) : void
+    + setUsuario(Usuario usuario) : void
+    + setCancha(Cancha cancha) : void
+    + setHorario(Horario horario) : void
+    + setEstadoReserva(EstadoReserva estado) : void
+    + setTarifa(Tarifa tarifa) : void
+}
+
+class Pago {
+    - Long idPago
+    - BigDecimal monto
+    - MetodoPago metodoPago
+    - LocalDateTime fechaPago
+    - EstadoPago estadoPago
+    - Reserva reserva
+    --
+    + getIdPago() : Long
+    + getMonto() : BigDecimal
+    + getMetodoPago() : MetodoPago
+    + getFechaPago() : LocalDateTime
+    + getEstadoPago() : EstadoPago
+    + getReserva() : Reserva
+    + setMonto(BigDecimal monto) : void
+    + setMetodoPago(MetodoPago metodo) : void
+    + setFechaPago(LocalDateTime fecha) : void
+    + setEstadoPago(EstadoPago estado) : void
+    + setReserva(Reserva reserva) : void
+}
+
+class Factura {
+    - Long idFactura
+    - String numeroFactura
+    - LocalDateTime fechaEmision
+    - BigDecimal total
+    - Boolean emailEnviado
+    - String archivoPdf
+    - Pago pago
+    --
+    + getIdFactura() : Long
+    + getNumeroFactura() : String
+    + getFechaEmision() : LocalDateTime
+    + getTotal() : BigDecimal
+    + getEmailEnviado() : Boolean
+    + getArchivoPdf() : String
+    + getPago() : Pago
+    + setNumeroFactura(String numero) : void
+    + setFechaEmision(LocalDateTime fecha) : void
+    + setTotal(BigDecimal total) : void
+    + setEmailEnviado(Boolean enviado) : void
+    + setArchivoPdf(String archivo) : void
+    + setPago(Pago pago) : void
+}
+
+class Administrador {
+    - Long idAdmin
+    - String usuario
+    - String password
+    - String nombre
+    - String email
+    - Rol rol
+    - LocalDateTime fechaCreacion
+    --
+    + getIdAdmin() : Long
+    + getUsuario() : String
+    + getPassword() : String
+    + getNombre() : String
+    + getEmail() : String
+    + getRol() : Rol
+    + getFechaCreacion() : LocalDateTime
+    + setUsuario(String usuario) : void
+    + setPassword(String password) : void
+    + setNombre(String nombre) : void
+    + setEmail(String email) : void
+    + setRol(Rol rol) : void
+}
+
+enum EstadoUsuario {
+    ACTIVO
+    INACTIVO
+}
+
+enum EstadoCancha {
+    DISPONIBLE
+    MANTENIMIENTO
+    FUERA_SERVICIO
+}
+
+enum DiaSemana {
+    LUNES
+    MARTES
+    MIERCOLES
+    JUEVES
+    VIERNES
+    SABADO
+    DOMINGO
+}
+
+enum MetodoPago {
+    EFECTIVO
+    TARJETA
+    TRANSFERENCIA
+}
+
+enum EstadoPago {
+    PENDIENTE
+    COMPLETADO
+    RECHAZADO
+}
+
+enum Rol {
+    ADMIN
+    SUPER_ADMIN
+}
+
+TipoCancha ||--o{ Cancha
+Usuario ||--o{ Reserva
+Cancha ||--o{ Reserva
+Horario ||--o{ Reserva
+EstadoReserva ||--o{ Reserva
+Tarifa ||--o{ Reserva
+TipoCancha ||--o{ Tarifa
+Horario ||--o{ Tarifa
+Reserva ||--|| Pago
+Pago ||--|| Factura
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-2" class="subcontent ">
+      <h3>Diagrama de Secuencia</h3>
+      <img src="../architecture/img/Diagrama_Secuencia/Diagrama_Secuencia.png" alt="Diagrama de Secuencia" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+
+title Diagrama de Secuencia - Proceso de Reserva de Cancha
+
+actor Cliente
+participant ReservaController as Controller
+participant ReservaService as Service
+participant CanchaRepository as CanchaRepo
+participant HorarioRepository as HorarioRepo
+participant TarifaRepository as TarifaRepo
+participant ReservaRepository as ReservaRepo
+participant PagoService as PagoService
+participant FacturaService as FacturaService
+participant EmailService as EmailService
+database BaseDeDatos as DB
+
+== Proceso de Reserva ==
+
+Cliente -> Controller: POST /reservas
+activate Controller
+
+Controller -> Controller: Validar datos
+Controller -> Service: crearReserva()
+activate Service
+
+Service -> CanchaRepo: findById()
+activate CanchaRepo
+CanchaRepo -> DB: SELECT cancha
+DB --> CanchaRepo: Cancha
+CanchaRepo --> Service: Cancha
+deactivate CanchaRepo
+
+Service -> HorarioRepo: findById()
+activate HorarioRepo
+HorarioRepo -> DB: SELECT horario
+DB --> HorarioRepo: Horario
+HorarioRepo --> Service: Horario
+deactivate HorarioRepo
+
+Service -> Service: Validar disponibilidad
+Service -> ReservaRepo: existsByCanchaAndHorario()
+activate ReservaRepo
+ReservaRepo -> DB: SELECT COUNT
+DB --> ReservaRepo: 0
+ReservaRepo --> Service: false
+deactivate ReservaRepo
+
+Service -> TarifaRepo: findByTipoCancha()
+activate TarifaRepo
+TarifaRepo -> DB: SELECT tarifa
+DB --> TarifaRepo: Tarifa
+TarifaRepo --> Service: Tarifa
+deactivate TarifaRepo
+
+Service -> Service: Calcular precio
+Service -> Service: Crear Reserva
+Service -> ReservaRepo: save()
+activate ReservaRepo
+ReservaRepo -> DB: INSERT reserva
+DB --> ReservaRepo: Guardado
+ReservaRepo --> Service: Reserva
+deactivate ReservaRepo
+
+Service --> Controller: ReservaResponseDTO
+deactivate Service
+
+Controller --> Cliente: 201 Created
+deactivate Controller
+
+== Proceso de Pago ==
+
+Cliente -> Controller: POST /pagos
+activate Controller
+
+Controller -> PagoService: procesarPago()
+activate PagoService
+
+PagoService -> ReservaRepo: findById()
+activate ReservaRepo
+ReservaRepo -> DB: SELECT reserva
+DB --> ReservaRepo: Reserva
+ReservaRepo --> PagoService: Reserva
+deactivate ReservaRepo
+
+PagoService -> PagoService: Validar pago
+PagoService -> PagoService: Crear Pago
+PagoService -> DB: INSERT pago
+DB --> PagoService: Guardado
+
+PagoService -> FacturaService: generarFactura()
+activate FacturaService
+
+FacturaService -> FacturaService: Generar numero
+FacturaService -> FacturaService: Crear Factura
+FacturaService -> DB: INSERT factura
+DB --> FacturaService: Guardada
+
+FacturaService -> EmailService: enviarFactura()
+activate EmailService
+EmailService -> EmailService: Generar PDF
+EmailService -> EmailService: Enviar email
+EmailService --> FacturaService: Enviado
+deactivate EmailService
+
+FacturaService --> PagoService: Factura
+deactivate FacturaService
+
+PagoService -> ReservaRepo: actualizarEstado()
+activate ReservaRepo
+ReservaRepo -> DB: UPDATE reserva
+DB --> ReservaRepo: Actualizado
+ReservaRepo --> PagoService: OK
+deactivate ReservaRepo
+
+PagoService --> Controller: PagoResponseDTO
+deactivate PagoService
+
+Controller --> Cliente: 200 OK
+deactivate Controller
+
+== Notificacion ==
+
+EmailService -> Cliente: Email confirmacion
+note right: Reserva confirmada
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-3" class="subcontent ">
+      <h3>Diagrama de Casos de Uso</h3>
+      <img src="../architecture/img/Diagrama_Casos_Uso/Diagrama_Casos_Uso.png" alt="Diagrama de Casos de Uso" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+
+left to right direction
+
+actor Cliente
+actor Administrador
+actor Sistema
+
+rectangle "Casos de Uso del Cliente" {
+    (Registrarse)
+    (Iniciar Sesion)
+    (Ver Canchas Disponibles)
+    (Buscar Canchas por Fecha)
+    (Realizar Reserva)
+    (Ver Mis Reservas)
+    (Cancelar Reserva)
+    (Realizar Pago)
+    (Ver Factura)
+    (Recibir Factura por Email)
+}
+
+rectangle "Casos de Uso del Administrador" {
+    (Iniciar Sesion Admin)
+    (Gestionar Canchas)
+    (Gestionar Tipos de Cancha)
+    (Gestionar Horarios)
+    (Gestionar Tarifas)
+    (Ver Todas las Reservas)
+    (Ver Reservas del Dia)
+    (Ver Total Recaudado)
+    (Gestionar Usuarios)
+    (Confirmar Cancelar Reservas)
+    (Generar Reportes)
+    (Gestionar Estados de Reserva)
+}
+
+rectangle "Casos de Uso del Sistema" {
+    (Validar Disponibilidad)
+    (Calcular Tarifa)
+    (Generar Factura Automatica)
+    (Enviar Email de Confirmacion)
+    (Enviar Factura por Email)
+    (Actualizar Estado de Reserva)
+    (Validar Datos de Pago)
+    (Generar Numero de Factura)
+}
+
+Cliente --> (Registrarse)
+Cliente --> (Iniciar Sesion)
+Cliente --> (Ver Canchas Disponibles)
+Cliente --> (Buscar Canchas por Fecha)
+Cliente --> (Realizar Reserva)
+Cliente --> (Ver Mis Reservas)
+Cliente --> (Cancelar Reserva)
+Cliente --> (Realizar Pago)
+Cliente --> (Ver Factura)
+Cliente --> (Recibir Factura por Email)
+
+Administrador --> (Iniciar Sesion Admin)
+Administrador --> (Gestionar Canchas)
+Administrador --> (Gestionar Tipos de Cancha)
+Administrador --> (Gestionar Horarios)
+Administrador --> (Gestionar Tarifas)
+Administrador --> (Ver Todas las Reservas)
+Administrador --> (Ver Reservas del Dia)
+Administrador --> (Ver Total Recaudado)
+Administrador --> (Gestionar Usuarios)
+Administrador --> (Confirmar Cancelar Reservas)
+Administrador --> (Generar Reportes)
+Administrador --> (Gestionar Estados de Reserva)
+
+Sistema --> (Validar Disponibilidad)
+Sistema --> (Calcular Tarifa)
+Sistema --> (Generar Factura Automatica)
+Sistema --> (Enviar Email de Confirmacion)
+Sistema --> (Enviar Factura por Email)
+Sistema --> (Actualizar Estado de Reserva)
+Sistema --> (Validar Datos de Pago)
+Sistema --> (Generar Numero de Factura)
+
+@enduml
+</code></pre>
+    </div>
+    
+</section>
+<section id="hu">
+  <h2>Tablero de Historias de Usuario (HU)</h2>
+  
+    <details>
+      <summary>Gestión de Usuarios</summary>
+      <div>
+        <ul>
+          <li>Como Cliente quiero registrarme en el sistema para poder hacer reservas de canchas.</li>
+          <li>Como Cliente quiero iniciar sesión para acceder a mis reservas y gestionar mi cuenta.</li>
+          <li>Como Administrador quiero gestionar usuarios para controlar el acceso al sistema.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Gestión de Canchas</summary>
+      <div>
+        <ul>
+          <li>Como Administrador quiero gestionar canchas para controlar las instalaciones disponibles.</li>
+          <li>Como Administrador quiero gestionar tipos de cancha para clasificar las instalaciones deportivas.</li>
+          <li>Como Administrador quiero gestionar horarios para definir las franjas horarias disponibles.</li>
+          <li>Como Administrador quiero gestionar tarifas para establecer precios por tipo de cancha y horario.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Gestión de Reservas</summary>
+      <div>
+        <ul>
+          <li>Como Cliente quiero ver canchas disponibles para elegir la que mejor se adapte a mis necesidades.</li>
+          <li>Como Cliente quiero buscar canchas por fecha para encontrar disponibilidad en fechas específicas.</li>
+          <li>Como Cliente quiero realizar una reserva para alquilar una cancha en un horario específico.</li>
+          <li>Como Cliente quiero ver mis reservas para consultar el estado de mis alquileres.</li>
+          <li>Como Cliente quiero cancelar una reserva si ya no la necesito.</li>
+          <li>Como Administrador quiero ver todas las reservas para gestionar el sistema.</li>
+          <li>Como Administrador quiero ver reservas del día para controlar la operación diaria.</li>
+          <li>Como Administrador quiero confirmar o cancelar reservas para gestionar la disponibilidad.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Gestión de Pagos</summary>
+      <div>
+        <ul>
+          <li>Como Cliente quiero realizar el pago de mi reserva para confirmar el alquiler.</li>
+          <li>Como Cliente quiero ver el estado de mi pago para confirmar que fue procesado correctamente.</li>
+          <li>Como Administrador quiero ver el total recaudado para controlar los ingresos del sistema.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Gestión de Facturas</summary>
+      <div>
+        <ul>
+          <li>Como Cliente quiero ver mi factura para tener un comprobante de mi pago.</li>
+          <li>Como Cliente quiero recibir la factura por email para tener un registro digital.</li>
+          <li>Como Administrador quiero generar reportes de facturación para análisis financiero.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Administración del Sistema</summary>
+      <div>
+        <ul>
+          <li>Como Administrador quiero iniciar sesión con privilegios administrativos para gestionar el sistema.</li>
+          <li>Como Administrador quiero gestionar estados de reserva para controlar el flujo de las reservas.</li>
+          <li>Como Sistema quiero validar disponibilidad automáticamente para evitar conflictos de horarios.</li>
+          <li>Como Sistema quiero calcular tarifas automáticamente según el tipo de cancha y horario.</li>
+          <li>Como Sistema quiero generar facturas automáticamente al procesar pagos.</li>
+          <li>Como Sistema quiero enviar emails de confirmación para mantener informados a los usuarios.</li>
+        </ul>
+      </div>
+    </details>
+    
+</section>
+<section id="moscow">
+  <h2>Priorización MoSCoW</h2>
+  <h3>Must</h3><ul><li>Como Cliente quiero registrarme en el sistema para poder hacer reservas de canchas.</li><li>Como Cliente quiero iniciar sesión para acceder a mis reservas y gestionar mi cuenta.</li><li>Como Cliente quiero ver canchas disponibles para elegir la que mejor se adapte a mis necesidades.</li><li>Como Cliente quiero realizar una reserva para alquilar una cancha en un horario específico.</li><li>Como Cliente quiero realizar el pago de mi reserva para confirmar el alquiler.</li><li>Como Administrador quiero gestionar canchas para controlar las instalaciones disponibles.</li><li>Como Administrador quiero gestionar tipos de cancha para clasificar las instalaciones deportivas.</li><li>Como Administrador quiero gestionar horarios para definir las franjas horarias disponibles.</li><li>Como Administrador quiero gestionar tarifas para establecer precios por tipo de cancha y horario.</li><li>Como Administrador quiero ver todas las reservas para gestionar el sistema.</li><li>Como Administrador quiero ver reservas del día para controlar la operación diaria.</li><li>Como Administrador quiero ver el total recaudado para controlar los ingresos del sistema.</li></ul><h3>Should</h3><ul><li>Como Cliente quiero buscar canchas por fecha para encontrar disponibilidad en fechas específicas.</li><li>Como Cliente quiero ver mis reservas para consultar el estado de mis alquileres.</li><li>Como Cliente quiero cancelar una reserva si ya no la necesito.</li><li>Como Cliente quiero ver mi factura para tener un comprobante de mi pago.</li><li>Como Administrador quiero gestionar usuarios para controlar el acceso al sistema.</li><li>Como Administrador quiero confirmar o cancelar reservas para gestionar la disponibilidad.</li><li>Como Administrador quiero gestionar estados de reserva para controlar el flujo de las reservas.</li><li>Como Sistema quiero validar disponibilidad automáticamente para evitar conflictos de horarios.</li><li>Como Sistema quiero calcular tarifas automáticamente según el tipo de cancha y horario.</li><li>Como Sistema quiero generar facturas automáticamente al procesar pagos.</li></ul><h3>Could</h3><ul><li>Como Cliente quiero recibir la factura por email para tener un registro digital.</li><li>Como Administrador quiero generar reportes de facturación para análisis financiero.</li><li>Como Sistema quiero enviar emails de confirmación para mantener informados a los usuarios.</li><li>Como Administrador quiero iniciar sesión con privilegios administrativos para gestionar el sistema.</li></ul><h3>Wont</h3><ul></ul>
+</section>
+<section id="phases">
+  <h2>Fases y Estimación</h2>
+  <table class="phase-table">
+    <thead><tr><th>Fase</th><th>Historias de Usuario</th><th>Estimación (hrs)</th><th>Avance (%)</th></tr></thead>
+    <tbody>
+    <tr><td>Phase 1</td><td><ul><li>Como Cliente quiero registrarme en el sistema para poder hacer reservas de canchas.</li><li>Como Cliente quiero iniciar sesión para acceder a mis reservas y gestionar mi cuenta.</li><li>Como Cliente quiero ver canchas disponibles para elegir la que mejor se adapte a mis necesidades.</li><li>Como Cliente quiero realizar una reserva para alquilar una cancha en un horario específico.</li><li>Como Cliente quiero realizar el pago de mi reserva para confirmar el alquiler.</li><li>Como Administrador quiero gestionar canchas para controlar las instalaciones disponibles.</li><li>Como Administrador quiero gestionar tipos de cancha para clasificar las instalaciones deportivas.</li><li>Como Administrador quiero gestionar horarios para definir las franjas horarias disponibles.</li><li>Como Administrador quiero gestionar tarifas para establecer precios por tipo de cancha y horario.</li><li>Como Administrador quiero ver todas las reservas para gestionar el sistema.</li><li>Como Administrador quiero ver reservas del día para controlar la operación diaria.</li><li>Como Administrador quiero ver el total recaudado para controlar los ingresos del sistema.</li></ul></td><td>120</td><td>0</td></tr><tr><td>Phase 2</td><td><ul><li>Como Cliente quiero buscar canchas por fecha para encontrar disponibilidad en fechas específicas.</li><li>Como Cliente quiero ver mis reservas para consultar el estado de mis alquileres.</li><li>Como Cliente quiero cancelar una reserva si ya no la necesito.</li><li>Como Cliente quiero ver mi factura para tener un comprobante de mi pago.</li><li>Como Administrador quiero gestionar usuarios para controlar el acceso al sistema.</li><li>Como Administrador quiero confirmar o cancelar reservas para gestionar la disponibilidad.</li><li>Como Administrador quiero gestionar estados de reserva para controlar el flujo de las reservas.</li><li>Como Sistema quiero validar disponibilidad automáticamente para evitar conflictos de horarios.</li><li>Como Sistema quiero calcular tarifas automáticamente según el tipo de cancha y horario.</li><li>Como Sistema quiero generar facturas automáticamente al procesar pagos.</li></ul></td><td>80</td><td>0</td></tr><tr><td>Phase 3</td><td><ul><li>Como Cliente quiero recibir la factura por email para tener un registro digital.</li><li>Como Administrador quiero generar reportes de facturación para análisis financiero.</li><li>Como Sistema quiero enviar emails de confirmación para mantener informados a los usuarios.</li><li>Como Administrador quiero iniciar sesión con privilegios administrativos para gestionar el sistema.</li></ul></td><td>40</td><td>0</td></tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>
