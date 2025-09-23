@@ -3,11 +3,15 @@ package com.example.demo.modules.reserva.dto;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ReservaRequestDto {
 
     @NotNull(message = "La fecha de reserva es obligatoria")

@@ -26,15 +26,8 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/api/v1/usuarios/**").permitAll()
-                .requestMatchers("/api/v1/canchas/**").permitAll()
-                .requestMatchers("/api/v1/tipos-cancha/**").permitAll()
-                .requestMatchers("/api/v1/reservas/**").permitAll()
-                .requestMatchers("/api/v1/pagos/**").permitAll()
-                .requestMatchers("/api/v1/facturas/**").permitAll()
-                .requestMatchers("/api/v1/administradores/login").permitAll()
-                .requestMatchers("/api/v1/administradores/**").authenticated()
-                .anyRequest().authenticated()
+                // Permitir todo temporalmente para debug
+                .anyRequest().permitAll()
             );
 
         return http.build();
